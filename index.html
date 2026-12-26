@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-site-verification" content="3miO7OIZ7R-FC0e3WM6FaU6gSSfLPhhN1U6_2xtg4Yk" />
+  <title>My Hub | Guides, Reviews & Sponsorships</title>
+  <style>
+    /* --- RESET & BASE STYLES --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    :root {
+      --bg-dark: #0f172a;
+      --bg-card: #1e293b;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* --- NAVIGATION BAR --- */
+    header {
+      background-color: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+    }
+
+    .logo span {
+      color: var(--text-main);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .nav-cta {
+      background-color: var(--accent);
+      color: #0f172a !important;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--accent-hover);
+      color: #fff !important;
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      text-align: center;
+      padding: 5rem 5% 4rem;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.8rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* --- SHARED SECTION STYLING --- */
+    section {
+      padding: 4rem 5%;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 3rem;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* --- FEATURED ARTICLES GRID --- */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .tag {
+      display: inline-block;
+      background-color: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.8rem;
+      width: fit-content;
+    }
+
+    .tag.sponsored {
+      background-color: rgba(250, 204, 21, 0.15);
+      color: #facc15;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .read-more {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* --- ADVERTISE / WORK WITH ME SECTION --- */
+    .advertise-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 3rem 2rem;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+
+    .stat-item {
+      background-color: var(--bg-dark);
+      padding: 1.5rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .stat-item h4 {
+      font-size: 1.8rem;
+      color: var(--accent);
+    }
+
+    .stat-item p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .package-card {
+      background-color: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.8rem;
+    }
+
+    .package-card.featured {
+      border: 2px solid var(--accent);
+    }
+
+    .package-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .price {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .package-card ul {
+      list-style: none;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .package-card ul li {
+      margin-bottom: 0.6rem;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .package-card ul li::before {
+      content: "✓";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    /* --- SPONSOR INQUIRY FORM --- */
+    .contact-form {
+      max-width: 650px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-form h3 {
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background-color: var(--bg-dark);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.8rem;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .disclosure-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem 5%;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    /* --- MOBILE RESPONSIVE --- */
+    @media (max-width: 650px) {
+      header {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .hero h1 {
+        font-size: 2.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <header>
+    <a href="#" class="logo">MY<span>HUB</span></a>
+    <nav>
+      <ul>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#advertise" class="nav-cta">Advertise / Work With Me</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <div class="hero">
+    <h1>Level Up With Honest <span>Guides & Reviews</span></h1>
+    <p>Welcome to your daily hub for gaming tips, tech breakdowns, and step-by-step tutorials. Built for players, creators, and curious minds.</p>
+    <div class="hero-buttons">
+      <a href="#articles" class="btn btn-primary">Read Latest Posts</a>
+      <a href="#advertise" class="btn btn-outline">Partner With Us</a>
+    </div>
+  </div>
+
+  <!-- LATEST ARTICLES SECTION -->
+  <section id="articles">
+    <h2 class="section-title">Latest Guides & Features</h2>
+    <p class="section-subtitle">Explore our newest breakdowns, product reviews, and community spotlights.</p>
+
+    <div class="articles-grid">
+      <!-- Post 1 -->
+      <article class="card">
+        <div>
+          <span class="tag">GUIDE</span>
+          <h3>Top 5 Settings to Boost Your Performance Instantly</h3>
+          <p>A complete step-by-step walkthrough on optimizing your setup for smoother gameplay and faster response times.</p>
+        </div>
+        <a href="#" class="read-more">Read Article →</a>
+      </article>
+
+      <!-- Post 2 (Example Sponsored Post) -->
+      <article class="card">
+        <div>
+          <span class="tag sponsored">SPONSORED</span>
+          <h3>Brand Spotlight: Why Creators Are Switching to This Tool</h3>
+          <p>Paid Partnership: We tested this new editing app for a full week to see if it actually saves time on daily uploads.</p>
+        </div>
+        <a href="#" class="read-more">Read Review →</a>
+      </article>
+
+      <!-- Post 3 -->
+      <article class="card">
+        <div>
+          <span class="tag">REVIEW</span>
+          <h3>Best Budget Gear Under ₹2,000 Worth Buying</h3>
+          <p>We compared the top budget accessories on the market so you don't waste money on gear that breaks in a month.</p>
+        </div>
+        <a href="#" class="read-more">Read Article →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about">
+    <h2 class="section-title">About This Website</h2>
+    <p class="section-subtitle">
+      Hi! I created this platform to share practical tips, honest reviews, and creative projects with an engaged community of readers. Every guide is written from hands-on experience to help you get better results without the fluff.
+    </p>
+  </section>
+
+  <!-- ADVERTISE / WORK WITH ME SECTION -->
+  <section id="advertise">
+    <div class="advertise-box">
+      <h2 class="section-title">Advertise & Work With Me</h2>
+      <p class="section-subtitle">Want to put your app, website, or product in front of an engaged audience? Choose a sponsorship package below or send a custom inquiry.</p>
+
+      <!-- Audience Stats (Update these numbers as your site grows!) -->
+      <div class="stats-row">
+        <div class="stat-item">
+          <h4>2,500+</h4>
+          <p>Monthly Page Views</p>
+        </div>
+        <div class="stat-item">
+          <h4>18–34</h4>
+          <p>Core Audience Age</p>
+        </div>
+        <div class="stat-item">
+          <h4>India & Global</h4>
+          <p>Top Reader Regions</p>
+        </div>
+      </div>
+
+      <!-- Sponsorship Packages -->
+      <div class="packages-grid">
+        <div class="package-card">
+          <h3>Link & Mention</h3>
+          <div class="price">₹500</div>
+          <ul>
+            <li>Contextual mention inside an existing popular post</li>
+            <li>1 rel="sponsored" link to your site</li>
+            <li>Permanent placement</li>
+          </ul>
+        </div>
+
+        <div class="package-card featured">
+          <h3>Dedicated Sponsored Post</h3>
+          <div class="price">₹1,500</div>
+          <ul>
+            <li>Full 600–800 word article or honest product review</li>
+            <li>Featured on the homepage for 14 days</li>
+            <li>Up to 2 rel="sponsored" links + images</li>
+            <li>Shared across our social channels</li>
+          </ul>
+        </div>
+
+        <div class="package-card">
+          <h3>Homepage Banner</h3>
+          <div class="price">₹1,000 / mo</div>
+          <ul>
+            <li>High-visibility banner placement</li>
+            <li>Appears on all article pages</li>
+            <li>Direct click-through to your offer</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Direct Sponsor Contact Form -->
+      <!-- Note: Replace 'your-email@example.com' with your actual contact email -->
+      <form class="contact-form" action="mailto:your-email@example.com" method="post" enctype="text/plain">
+        <h3>Book a Sponsorship</h3>
+
+        <div class="form-group">
+          <label for="name">Your Name / Brand Name</label>
+          <input type="text" id="name" name="Brand Name" placeholder="e.g., Pixel Studio" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Business Email</label>
+          <input type="email" id="email" name="Email" placeholder="name@company.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="package">Select Package</label>
+          <select id="package" name="Selected Package">
+            <option value="Dedicated Sponsored Post (₹1,500)">Dedicated Sponsored Post (₹1,500)</option>
+            <option value="Link & Mention (₹500)">Link & Mention (₹500)</option>
+            <option value="Homepage Banner (₹1,000/mo)">Homepage Banner (₹1,000/mo)</option>
+            <option value="Custom Campaign">Custom Campaign</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Campaign Details & Website URL</label>
+          <textarea id="message" name="Message" rows="4" placeholder="Tell us about your product, target URL, and preferred publish date..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Send Sponsorship Inquiry</button>
+      </form>
+
+      <p class="disclosure-note">
+        *Editorial Policy: All sponsored articles are clearly labeled as "Sponsored" and use rel="sponsored" links in accordance with Google Search guidelines. We only partner with safe, relevant brands.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 MYHUB. All rights reserved. | <a href="#advertise" style="color: #38bdf8;">Work With Us</a></p>
+  </footer>
+
+</body>
+</html>
